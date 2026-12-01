@@ -163,5 +163,4 @@
 .deeper-section{padding-top:0}.deeper-card{max-width:880px;margin:0 auto;padding:clamp(26px,4vw,44px);border-left:3px solid var(--orange);background:var(--forest);color:white;text-align:center}.deeper-card h2{margin-bottom:12px;color:white;font-size:clamp(1.6rem,3vw,2.2rem)}.deeper-card p{max-width:560px;margin:0 auto 22px;color:rgb(255 255 255 / 80%)}.deeper-card .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
 .nowrap-wide{white-space:nowrap}@media(max-width:680px){.nowrap-wide{white-space:normal}}
 .page-hero-tight{padding-bottom:calc(var(--space) * .72)}.page-hero-tight .proof-sub:last-child{margin-bottom:0!important}.model-section{padding-top:calc(var(--space) * .5)}
-.formula-steps .step-link{color:var(--orange);font-size:.82em;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.formula-steps .step-link:hover{color:#a9653a}
 .deeper-card p{max-width:640px;font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.55}
