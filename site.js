@@ -31,18 +31,6 @@ const revealObserver = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll(".reveal").forEach((item) => revealObserver.observe(item));
 document.querySelectorAll(".footer-roots").forEach((item) => revealObserver.observe(item));
 
-const countWords = (text) => text.trim().split(/\s+/).filter(Boolean).length;
-// Word counts are gentle guidance only: a tick appears at the suggested length, nothing is blocked.
-const wordFields = document.querySelectorAll("textarea[data-suggested-words]");
-const updateWordCount = (field) => {
-	const suggested = Number(field.dataset.suggestedWords);
-	const count = countWords(field.value);
-	const output = document.querySelector(`.word-count[data-for="${field.id}"]`);
-	output.textContent = `${count} ${count === 1 ? "word" : "words"}${count >= suggested ? " ✓" : ""}`;
-	output.classList.toggle("is-met", count >= suggested);
-};
-wordFields.forEach((field) => field.addEventListener("input", () => updateWordCount(field)));
-
 document.querySelector("#booking-form")?.addEventListener("submit", async (event) => {
 	event.preventDefault();
 	const form = event.currentTarget;
@@ -86,7 +74,6 @@ document.querySelector("#booking-form")?.addEventListener("submit", async (event
 		const result = await response.json();
 		if (!result.success) throw new Error(result.message);
 		form.reset();
-		wordFields.forEach(updateWordCount);
 		status.textContent = `Thank you, ${name}. Your request is on its way, and I’ll be in touch soon.`;
 	} catch {
 		status.textContent = "Something went wrong sending your request. Please try again in a moment.";
@@ -104,20 +91,6 @@ if (homeHeader) {
 	};
 	updateHeader();
 	window.addEventListener("scroll", updateHeader, { passive: true });
-}
-
-const heroWord = document.querySelector(".hero-word");
-if (heroWord && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-	const words = ["exhausted", "nervous", "hopeless"];
-	let index = 0;
-	setInterval(() => {
-		heroWord.classList.add("is-out");
-		setTimeout(() => {
-			index = (index + 1) % words.length;
-			heroWord.textContent = words[index];
-			heroWord.classList.remove("is-out");
-		}, 350);
-	}, 3000);
 }
 
 // Placeholder links (e.g. Instagram) stay put until a real URL is added.
