@@ -42,10 +42,11 @@
     .hpm-defs{display:grid;grid-template-columns:max-content 1fr;gap:.35em 1.1em;margin:.9em 0 0;font-size:.98rem}
     .hpm-defs dt{color:var(--green);font-weight:700}
     .hpm-defs dd{margin:0;color:var(--muted)}
-    .hpm-loop .hpm-note{display:flex;gap:.6em;align-items:baseline;margin:.8em 0 0;color:var(--muted)}
-    .hpm-loop .hpm-arrow{color:var(--orange);font-size:1.3em;line-height:1}
-    .hpm-loop .hpm-bang{font-size:.95em;font-weight:800;letter-spacing:-.04em}
-    .hpm-loop .hpm-note+.hpm-note{margin-top:.45em}
+    .hpm-card .hpm-note{display:flex;gap:.6em;align-items:baseline;margin:.8em 0 0;color:var(--muted)}
+    .hpm-card .hpm-arrow{color:var(--orange);font-size:1.3em;line-height:1}
+    .hpm-card .hpm-bang{font-size:.95em;font-weight:800;letter-spacing:-.04em}
+    .hpm-card .hpm-note+.hpm-note{margin-top:.45em}
+    .hpm-range{margin-left:.5em;color:var(--forest);font-weight:700;white-space:nowrap}
     @media(max-width:680px){
       .hpm-hero,.hpm-card{padding:18px 16px}
       .hpm-rhs{display:block}
@@ -63,20 +64,21 @@
   <div class="hpm-card">
     <p class="hpm-formula"><span class="hpm-out">Expected Return</span> <span class="hpm-rhs"><i>=</i> <span class="hpm-v">Reward</span> <i>×</i> <span class="hpm-v">Chance</span> <i>×</i> <span class="hpm-v">Nearness</span></span></p>
     <dl class="hpm-defs">
-      <dt>Reward</dt><dd>The value you place on the outcome you desire</dd>
-      <dt>Chance</dt><dd>How likely you believe you will get the outcome you desire</dd>
-      <dt>Nearness</dt><dd>How soon the reward feels to you</dd>
+      <dt>Reward</dt><dd>The value you place on the outcome you desire <span class="hpm-range">0 to 100</span></dd>
+      <dt>Chance</dt><dd>How likely you believe you will get the outcome you desire <span class="hpm-range">0 to 1</span></dd>
+      <dt>Nearness</dt><dd>How soon the reward feels to you <span class="hpm-range">0 to 1</span></dd>
     </dl>
   </div>
 
   <div class="hpm-card">
     <p class="hpm-formula"><span class="hpm-out">Expected Cost</span> <span class="hpm-rhs"><i>=</i> <span class="hpm-nowrap">(<span class="hpm-v">Energy</span> <i>+</i> <span class="hpm-v">Risk</span>)</span> <i>×</i> <span class="hpm-nowrap">e<sup>(<span class="hpm-v">k</span> × <span class="hpm-v">Time</span>)</sup></span></span></p>
     <dl class="hpm-defs">
-      <dt>Energy</dt><dd>The actual physical energy it takes to complete the task</dd>
-      <dt>Risk</dt><dd>How vulnerable you feel while you do the task</dd>
-      <dt>k</dt><dd>How frustrating you feel the task is</dd>
-      <dt>Time</dt><dd>How long you feel it will take to complete the task</dd>
+      <dt>Energy</dt><dd>The actual physical energy it takes to complete the task <span class="hpm-range">0 to 10</span></dd>
+      <dt>Risk</dt><dd>How vulnerable you feel while you do the task <span class="hpm-range">0 to 10</span></dd>
+      <dt>k</dt><dd>How frustrating you feel the task is <span class="hpm-range">0 to 1</span></dd>
+      <dt>Time</dt><dd>How long you feel it will take to complete the task <span class="hpm-range">0 to 3</span></dd>
     </dl>
+    <p class="hpm-note"><span class="hpm-arrow hpm-bang" aria-hidden="true">!!!</span><span>If any variable is not described or felt, cost is near infinity. Task will never be chosen.</span></p>
   </div>
 
   <div class="hpm-card hpm-loop">
