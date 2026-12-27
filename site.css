@@ -154,3 +154,10 @@
 .section-head.formula-head{max-width:none}
 .page-hero-center{padding:calc(var(--space) * .9) 0}.page-hero-center .shell{text-align:center}.page-hero-center h1{margin-inline:auto}
 .formula-head h2{font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1.1}.formula-head .formula-lead{margin-bottom:6px;font-size:.5em;font-style:italic;font-weight:400}.formula-head .amp{color:var(--orange);font-style:italic;font-weight:400}
+@media(max-width:680px){.formula-head .formula-lead{margin-bottom:4px;font-size:.66em}}
+.tree-summary{max-width:880px;margin:calc(var(--space) * .8) auto 0;padding:clamp(24px,4vw,40px) clamp(22px,4vw,44px);border:1px solid var(--stone-light);border-top:4px solid var(--orange);background:var(--white);box-shadow:0 14px 34px rgb(16 45 37 / 8%)}.tree-summary p{margin:0;color:var(--forest);font-family:var(--serif);font-size:clamp(1.15rem,1.9vw,1.4rem);line-height:1.55}
+.tree-summary h2{margin:0 0 14px;color:var(--forest);font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2}
+.tree-summary h2{text-wrap:balance}.tree-summary p{color:var(--green);font-size:clamp(1.05rem,1.6vw,1.22rem)}
+.hero h1.hero-title-science em{display:block;width:fit-content;margin-top:.22em;padding-top:.2em;border-top:2px solid var(--orange-light);font-size:1em;white-space:nowrap}@media(max-width:420px){.hero h1.hero-title-science em{font-size:.9em}}
+@media(max-width:680px){.hero-inner{padding-bottom:96px}}
+.about-grid:not(.about-grid-flip){align-items:start}.about-grid:not(.about-grid-flip) .about-copy h2{margin-top:0}
